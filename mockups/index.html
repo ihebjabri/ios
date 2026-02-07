@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Management App - All Mockups</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #1a1a1a;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 20px;
+            color: #aaa;
+        }
+
+        .mockups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .mockup-card {
+            background: #2a2a2a;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .mockup-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .mockup-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .mockup-description {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .mockup-link {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: opacity 0.3s ease;
+        }
+
+        .mockup-link:hover {
+            opacity: 0.9;
+        }
+
+        .features {
+            background: #2a2a2a;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .features h2 {
+            font-size: 32px;
+            margin-bottom: 24px;
+            color: #667eea;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            padding: 20px;
+            background: #1a1a1a;
+            border-radius: 12px;
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .feature-desc {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .tech-stack {
+            background: #2a2a2a;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .tech-stack h2 {
+            font-size: 32px;
+            margin-bottom: 24px;
+            color: #667eea;
+        }
+
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .tech-badge {
+            padding: 10px 20px;
+            background: #1a1a1a;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 2px solid #667eea;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid #333;
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .mockups-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📱 HR Management App</h1>
+            <p>iOS Employee Management System - Mockup Showcase</p>
+        </div>
+
+        <div class="mockups-grid">
+            <div class="mockup-card">
+                <div class="mockup-title">🔐 Login Screen</div>
+                <div class="mockup-description">
+                    Beautiful gradient login interface with email/password authentication and sign-up option.
+                </div>
+                <a href="01_login_screen.html" class="mockup-link" target="_blank">View Mockup</a>
+            </div>
+
+            <div class="mockup-card">
+                <div class="mockup-title">📊 Dashboard</div>
+                <div class="mockup-description">
+                    Overview dashboard with employee statistics, department breakdown, and quick action buttons.
+                </div>
+                <a href="02_dashboard_screen.html" class="mockup-link" target="_blank">View Mockup</a>
+            </div>
+
+            <div class="mockup-card">
+                <div class="mockup-title">👥 Employee List</div>
+                <div class="mockup-description">
+                    Searchable list of all employees with avatars, positions, and department badges.
+                </div>
+                <a href="03_employee_list_screen.html" class="mockup-link" target="_blank">View Mockup</a>
+            </div>
+
+            <div class="mockup-card">
+                <div class="mockup-title">➕ Add Employee</div>
+                <div class="mockup-description">
+                    Form interface to add new employees with personal and job information fields.
+                </div>
+                <a href="04_add_employee_screen.html" class="mockup-link" target="_blank">View Mockup</a>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>✨ Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🔐</div>
+                    <div class="feature-title">Authentication</div>
+                    <div class="feature-desc">Secure login and registration with Firebase Auth integration</div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Dashboard</div>
+                    <div class="feature-desc">Real-time statistics and department analytics at a glance</div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">👥</div>
+                    <div class="feature-title">Employee Management</div>
+                    <div class="feature-desc">Complete CRUD operations for employee data management</div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-title">Search & Filter</div>
+                    <div class="feature-desc">Quick search across employee names, emails, and departments</div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🏢</div>
+                    <div class="feature-title">Department Tracking</div>
+                    <div class="feature-desc">Organize employees by department with visual statistics</div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-title">iOS Native</div>
+                    <div class="feature-desc">Built with SwiftUI following iOS Human Interface Guidelines</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-stack">
+            <h2>🛠️ Technology Stack</h2>
+            <div class="tech-badges">
+                <span class="tech-badge">Swift 5.0+</span>
+                <span class="tech-badge">SwiftUI</span>
+                <span class="tech-badge">iOS 18.6+</span>
+                <span class="tech-badge">Firebase Auth</span>
+                <span class="tech-badge">Firestore</span>
+                <span class="tech-badge">MVVM Architecture</span>
+                <span class="tech-badge">Combine Framework</span>
+                <span class="tech-badge">Xcode 15+</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Created with ❤️ | February 2026</p>
+            <p style="margin-top: 8px; font-size: 14px;">
+                These mockups are HTML/CSS representations of the actual Swift/SwiftUI code
+            </p>
+        </div>
+    </div>
+</body>
+</html>

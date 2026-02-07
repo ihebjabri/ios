@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Management - Employee List</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f2f2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .iphone-frame {
+            width: 393px;
+            height: 852px;
+            background: #000;
+            border-radius: 55px;
+            padding: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .notch {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 30px;
+            background: #000;
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+
+        .screen {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 45px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .status-bar {
+            height: 44px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            color: #1c1c1e;
+            font-size: 15px;
+            font-weight: 600;
+            padding-top: 14px;
+            background: white;
+            position: relative;
+        }
+
+        .time {
+            letter-spacing: -0.3px;
+            font-size: 15px;
+        }
+
+        .status-right {
+            position: absolute;
+            right: 20px;
+            top: 14px;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            height: 16px;
+        }
+
+        /* Cellular signal bars */
+        .signal-bars {
+            display: flex;
+            gap: 2px;
+            align-items: flex-end;
+            height: 11px;
+        }
+
+        .signal-bar {
+            width: 3px;
+            background: #1c1c1e;
+            border-radius: 1px;
+        }
+
+        .signal-bar:nth-child(1) { height: 3px; }
+        .signal-bar:nth-child(2) { height: 5px; }
+        .signal-bar:nth-child(3) { height: 7px; }
+        .signal-bar:nth-child(4) { height: 9px; }
+
+        /* WiFi icon */
+        .wifi {
+            width: 15px;
+            height: 11px;
+            position: relative;
+            margin: 0 1px;
+        }
+
+        .wifi::before {
+            content: '';
+            position: absolute;
+            bottom: 1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 2px;
+            background: #1c1c1e;
+            border-radius: 50%;
+        }
+
+        .wifi::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 9px;
+            height: 7px;
+            border: 2px solid #1c1c1e;
+            border-bottom: none;
+            border-radius: 6px 6px 0 0;
+        }
+
+        /* Battery icon */
+        .battery {
+            width: 24px;
+            height: 10px;
+            border: 1.5px solid #1c1c1e;
+            border-radius: 2.5px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 1.5px;
+            margin-left: 1px;
+        }
+
+        .battery::after {
+            content: '';
+            position: absolute;
+            right: -3px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1.5px;
+            height: 4px;
+            background: #1c1c1e;
+            border-radius: 0 1px 1px 0;
+        }
+
+        .battery-fill {
+            height: 100%;
+            background: #1c1c1e;
+            border-radius: 1px;
+            width: 90%;
+        }
+
+        .navbar {
+            padding: 0 20px 16px;
+            background: white;
+            border-bottom: 1px solid #e5e5e7;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-title {
+            font-size: 34px;
+            font-weight: 700;
+            color: #1c1c1e;
+        }
+
+        .add-button {
+            width: 32px;
+            height: 32px;
+            background: #007aff;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 300;
+        }
+
+        .content {
+            flex: 1;
+            background: #f2f2f7;
+            overflow-y: auto;
+        }
+
+        .search-container {
+            padding: 16px 20px;
+            background: white;
+        }
+
+        .search-box {
+            background: #f2f2f7;
+            padding: 12px 16px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-icon {
+            color: #8e8e93;
+            font-size: 16px;
+        }
+
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            font-size: 17px;
+            color: #1c1c1e;
+        }
+
+        .search-input::placeholder {
+            color: #8e8e93;
+        }
+
+        .employee-list {
+            background: white;
+        }
+
+        .employee-item {
+            padding: 12px 20px;
+            border-bottom: 1px solid #f2f2f7;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .employee-item:last-child {
+            border-bottom: none;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .employee-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .employee-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1c1c1e;
+            margin-bottom: 4px;
+        }
+
+        .employee-position {
+            font-size: 15px;
+            color: #8e8e93;
+            margin-bottom: 4px;
+        }
+
+        .employee-department {
+            display: inline-block;
+            font-size: 13px;
+            color: #007aff;
+            background: rgba(0, 122, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .chevron {
+            color: #c6c6c8;
+            font-size: 20px;
+        }
+
+        .tab-bar {
+            height: 83px;
+            background: white;
+            border-top: 1px solid #e5e5e7;
+            display: flex;
+            padding-bottom: 20px;
+        }
+
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: #007aff;
+        }
+
+        .tab-item.inactive {
+            color: #8e8e93;
+        }
+
+        .tab-icon {
+            font-size: 24px;
+        }
+
+        .tab-label {
+            font-size: 10px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-frame">
+        <div class="notch"></div>
+        <div class="screen">
+            <div class="status-bar">
+                <div class="time">9:41</div>
+                <div class="status-right">
+                    <div class="signal-bars">
+                        <div class="signal-bar"></div>
+                        <div class="signal-bar"></div>
+                        <div class="signal-bar"></div>
+                        <div class="signal-bar"></div>
+                    </div>
+                    <div class="wifi"></div>
+                    <div class="battery">
+                        <div class="battery-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navbar">
+                <div class="navbar-title">Employees</div>
+                <div class="add-button">+</div>
+            </div>
+
+            <div class="content">
+                <div class="search-container">
+                    <div class="search-box">
+                        <div class="search-icon">🔍</div>
+                        <input type="text" class="search-input" placeholder="Search employees...">
+                    </div>
+                </div>
+
+                <div class="employee-list">
+                    <div class="employee-item">
+                        <div class="avatar">JD</div>
+                        <div class="employee-info">
+                            <div class="employee-name">John Doe</div>
+                            <div class="employee-position">Senior Developer</div>
+                            <span class="employee-department">Engineering</span>
+                        </div>
+                        <div class="chevron">›</div>
+                    </div>
+
+                    <div class="employee-item">
+                        <div class="avatar">JS</div>
+                        <div class="employee-info">
+                            <div class="employee-name">Jane Smith</div>
+                            <div class="employee-position">Product Manager</div>
+                            <span class="employee-department">Engineering</span>
+                        </div>
+                        <div class="chevron">›</div>
+                    </div>
+
+                    <div class="employee-item">
+                        <div class="avatar">MB</div>
+                        <div class="employee-info">
+                            <div class="employee-name">Mike Brown</div>
+                            <div class="employee-position">Marketing Director</div>
+                            <span class="employee-department">Marketing</span>
+                        </div>
+                        <div class="chevron">›</div>
+                    </div>
+
+                    <div class="employee-item">
+                        <div class="avatar">SW</div>
+                        <div class="employee-info">
+                            <div class="employee-name">Sarah Wilson</div>
+                            <div class="employee-position">Sales Manager</div>
+                            <span class="employee-department">Sales</span>
+                        </div>
+                        <div class="chevron">›</div>
+                    </div>
+
+                    <div class="employee-item">
+                        <div class="avatar">DL</div>
+                        <div class="employee-info">
+                            <div class="employee-name">David Lee</div>
+                            <div class="employee-position">UX Designer</div>
+                            <span class="employee-department">Design</span>
+                        </div>
+                        <div class="chevron">›</div>
+                    </div>
+
+                    <div class="employee-item">
+                        <div class="avatar">EC</div>
+                        <div class="employee-info">
+                            <div class="employee-name">Emma Chen</div>
+                            <div class="employee-position">HR Specialist</div>
+                            <span class="employee-department">HR</span>
+                        </div>
+                        <div class="chevron">›</div>
+                    </div>
+
+                    <div class="employee-item">
+                        <div class="avatar">RM</div>
+                        <div class="employee-info">
+                            <div class="employee-name">Robert Martinez</div>
+                            <div class="employee-position">Financial Analyst</div>
+                            <span class="employee-department">Finance</span>
+                        </div>
+                        <div class="chevron">›</div>
+                    </div>
+
+                    <div class="employee-item">
+                        <div class="avatar">LT</div>
+                        <div class="employee-info">
+                            <div class="employee-name">Lisa Taylor</div>
+                            <div class="employee-position">Customer Support Lead</div>
+                            <span class="employee-department">Support</span>
+                        </div>
+                        <div class="chevron">›</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-bar">
+                <div class="tab-item inactive">
+                    <div class="tab-icon">📊</div>
+                    <div class="tab-label">Dashboard</div>
+                </div>
+                <div class="tab-item">
+                    <div class="tab-icon">👥</div>
+                    <div class="tab-label">Employees</div>
+                </div>
+                <div class="tab-item inactive">
+                    <div class="tab-icon">⚙️</div>
+                    <div class="tab-label">Settings</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

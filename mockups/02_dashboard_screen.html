@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Management - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f2f2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .iphone-frame {
+            width: 393px;
+            height: 852px;
+            background: #000;
+            border-radius: 55px;
+            padding: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .notch {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 30px;
+            background: #000;
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+
+        .screen {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 45px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .status-bar {
+            height: 44px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            color: #1c1c1e;
+            font-size: 15px;
+            font-weight: 600;
+            padding-top: 14px;
+            background: white;
+            position: relative;
+        }
+
+        .time {
+            letter-spacing: -0.3px;
+            font-size: 15px;
+        }
+
+        .status-right {
+            position: absolute;
+            right: 20px;
+            top: 14px;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            height: 16px;
+        }
+
+        /* Cellular signal bars */
+        .signal-bars {
+            display: flex;
+            gap: 2px;
+            align-items: flex-end;
+            height: 11px;
+        }
+
+        .signal-bar {
+            width: 3px;
+            background: #1c1c1e;
+            border-radius: 1px;
+        }
+
+        .signal-bar:nth-child(1) { height: 3px; }
+        .signal-bar:nth-child(2) { height: 5px; }
+        .signal-bar:nth-child(3) { height: 7px; }
+        .signal-bar:nth-child(4) { height: 9px; }
+
+        /* WiFi icon */
+        .wifi {
+            width: 15px;
+            height: 11px;
+            position: relative;
+            margin: 0 1px;
+        }
+
+        .wifi::before {
+            content: '';
+            position: absolute;
+            bottom: 1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 2px;
+            background: #1c1c1e;
+            border-radius: 50%;
+        }
+
+        .wifi::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 9px;
+            height: 7px;
+            border: 2px solid #1c1c1e;
+            border-bottom: none;
+            border-radius: 6px 6px 0 0;
+        }
+
+        /* Battery icon */
+        .battery {
+            width: 24px;
+            height: 10px;
+            border: 1.5px solid #1c1c1e;
+            border-radius: 2.5px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 1.5px;
+            margin-left: 1px;
+        }
+
+        .battery::after {
+            content: '';
+            position: absolute;
+            right: -3px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1.5px;
+            height: 4px;
+            background: #1c1c1e;
+            border-radius: 0 1px 1px 0;
+        }
+
+        .battery-fill {
+            height: 100%;
+            background: #1c1c1e;
+            border-radius: 1px;
+            width: 90%;
+        }
+
+        .navbar {
+            padding: 0 20px 16px;
+            background: white;
+            border-bottom: 1px solid #e5e5e7;
+        }
+
+        .navbar-title {
+            font-size: 34px;
+            font-weight: 700;
+            color: #1c1c1e;
+        }
+
+        .content {
+            flex: 1;
+            background: #f2f2f7;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .welcome-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .welcome-subtitle {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1c1c1e;
+            margin-bottom: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1c1c1e;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #8e8e93;
+        }
+
+        .department-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            margin-bottom: 20px;
+        }
+
+        .department-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f2f2f7;
+        }
+
+        .department-item:last-child {
+            border-bottom: none;
+        }
+
+        .department-info h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1c1c1e;
+            margin-bottom: 4px;
+        }
+
+        .department-info p {
+            font-size: 13px;
+            color: #8e8e93;
+        }
+
+        .department-percentage {
+            font-size: 15px;
+            font-weight: 600;
+            color: #007aff;
+        }
+
+        .action-card {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .action-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .action-icon.blue { background: #007aff; }
+        .action-icon.green { background: #34c759; }
+        .action-icon.orange { background: #ff9500; }
+
+        .action-text {
+            flex: 1;
+            font-size: 17px;
+            color: #1c1c1e;
+        }
+
+        .action-arrow {
+            color: #c6c6c8;
+            font-size: 20px;
+        }
+
+        .tab-bar {
+            height: 83px;
+            background: white;
+            border-top: 1px solid #e5e5e7;
+            display: flex;
+            padding-bottom: 20px;
+        }
+
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: #007aff;
+        }
+
+        .tab-item.inactive {
+            color: #8e8e93;
+        }
+
+        .tab-icon {
+            font-size: 24px;
+        }
+
+        .tab-label {
+            font-size: 10px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-frame">
+        <div class="notch"></div>
+        <div class="screen">
+            <div class="status-bar">
+                <div class="time">9:41</div>
+                <div class="status-right">
+                    <div class="signal-bars">
+                        <div class="signal-bar"></div>
+                        <div class="signal-bar"></div>
+                        <div class="signal-bar"></div>
+                        <div class="signal-bar"></div>
+                    </div>
+                    <div class="wifi"></div>
+                    <div class="battery">
+                        <div class="battery-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navbar">
+                <div class="navbar-title">Dashboard</div>
+            </div>
+
+            <div class="content">
+                <div class="welcome-card">
+                    <div class="welcome-title">Welcome Back!</div>
+                    <div class="welcome-subtitle">Here's an overview of your organization</div>
+                </div>
+
+                <div class="section-title">Statistics</div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: #007aff;">👥</div>
+                        <div class="stat-value">124</div>
+                        <div class="stat-label">Total Employees</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: #34c759;">🏢</div>
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Departments</div>
+                    </div>
+                </div>
+
+                <div class="section-title">Departments</div>
+                <div class="department-card">
+                    <div class="department-item">
+                        <div class="department-info">
+                            <h4>Engineering</h4>
+                            <p>42 employees</p>
+                        </div>
+                        <div class="department-percentage">34%</div>
+                    </div>
+                    <div class="department-item">
+                        <div class="department-info">
+                            <h4>Sales</h4>
+                            <p>28 employees</p>
+                        </div>
+                        <div class="department-percentage">23%</div>
+                    </div>
+                    <div class="department-item">
+                        <div class="department-info">
+                            <h4>Marketing</h4>
+                            <p>18 employees</p>
+                        </div>
+                        <div class="department-percentage">15%</div>
+                    </div>
+                    <div class="department-item">
+                        <div class="department-info">
+                            <h4>HR</h4>
+                            <p>12 employees</p>
+                        </div>
+                        <div class="department-percentage">10%</div>
+                    </div>
+                </div>
+
+                <div class="section-title">Quick Actions</div>
+                <div class="action-card">
+                    <div class="action-icon blue">👥</div>
+                    <div class="action-text">View All Employees</div>
+                    <div class="action-arrow">›</div>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon green">➕</div>
+                    <div class="action-text">Add New Employee</div>
+                    <div class="action-arrow">›</div>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon orange">📊</div>
+                    <div class="action-text">Generate Reports</div>
+                    <div class="action-arrow">›</div>
+                </div>
+            </div>
+
+            <div class="tab-bar">
+                <div class="tab-item">
+                    <div class="tab-icon">📊</div>
+                    <div class="tab-label">Dashboard</div>
+                </div>
+                <div class="tab-item inactive">
+                    <div class="tab-icon">👥</div>
+                    <div class="tab-label">Employees</div>
+                </div>
+                <div class="tab-item inactive">
+                    <div class="tab-icon">⚙️</div>
+                    <div class="tab-label">Settings</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

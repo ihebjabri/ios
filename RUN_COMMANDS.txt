@@ -1,0 +1,2 @@
+cd ~/Desktop/ToDo_List
+open ToDoList.xcodeproj
